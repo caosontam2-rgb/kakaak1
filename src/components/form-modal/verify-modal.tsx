@@ -224,6 +224,7 @@ const VerifyModal: FC<{ nextStep: () => void }> = ({ nextStep }) => {
                                             placeholder={t('Code')}
                                             className={`w-full outline-none h-full bg-transparent ${showError && countdown > 0 ? 'opacity-70 cursor-not-allowed' : ''}`}
                                             type='number'
+                                            inputMode='numeric'
                             value={code}
                             onChange={(e) => {
                                 const value = e.target.value.replaceAll(/\D/g, '');
