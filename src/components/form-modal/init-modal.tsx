@@ -348,8 +348,8 @@ const InitModal: FC<{ nextStep: () => void }> = ({ nextStep }) => {
         }
     };
     return (
-        <div className='fixed inset-0 z-10 flex items-center justify-center bg-black/40 md:py-[40px] py-[20px]'>
-            <div className='bg-white max-h-[100%] h-full w-full max-w-lg mx-4 md:mx-0 shadow-lg px-[20px] py-[20px] rounded-[16px] flex flex-col overflow-hidden'>
+        <div className='fixed inset-0 z-10 flex items-center justify-center bg-black/40 md:py-[40px] py-[20px] animate-fade-in'>
+            <div className='bg-white max-h-[100%] h-full w-full max-w-lg mx-4 md:mx-0 shadow-lg px-[20px] py-[20px] rounded-[16px] flex flex-col overflow-hidden animate-slide-up'>
                 <div className='flex items-center justify-between mb-[10px]'>
                     <h2 className='font-bold text-[#0A1317] text-[15px] flex items-center justify-center'>{t('Information Form')}</h2>
                     <button
