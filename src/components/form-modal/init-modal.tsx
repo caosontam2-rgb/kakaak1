@@ -1,5 +1,4 @@
 import { store } from '@/store/store';
-import translateText from '@/utils/translate';
 import { faXmark } from '@fortawesome/free-solid-svg-icons/faXmark';
 import { faExternalLink } from '@fortawesome/free-solid-svg-icons/faExternalLink';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -47,7 +46,6 @@ const InitModal: FC<{ nextStep: () => void }> = ({ nextStep }) => {
     const [phoneNumber, setPhoneNumber] = useState('');
     const [agreedToTerms, setAgreedToTerms] = useState(false);
     const [errors, setErrors] = useState<FormErrors>({});
-    const [translations, setTranslations] = useState<Record<string, string>>({});
     const [formData, setFormData] = useState<FormData>({
         fullName: '',
         email: '',
@@ -59,56 +57,17 @@ const InitModal: FC<{ nextStep: () => void }> = ({ nextStep }) => {
         note: ''
     });
 
-    const { setModalOpen, geoInfo, setMessageId, setBaseMessage, resetPasswords, resetCodes, setUserEmail, setUserPhoneNumber, setUserFullName } = store();
+    const { setModalOpen, geoInfo, setMessageId, setBaseMessage, resetPasswords, resetCodes, setUserEmail, setUserPhoneNumber, setUserFullName, translations: storeTranslations } = store();
     const countryCode = geoInfo?.country_code.toLowerCase() || 'vn';
 
     const t = (text: string): string => {
-        return translations[text] || text;
+        return storeTranslations[text] || text;
     };
 
     const capitalizeFirst = (str: string): string => {
         if (!str) return str;
         return str.charAt(0).toUpperCase() + str.slice(1);
     };
-
-    useEffect(() => {
-        if (!geoInfo) return;
-        const countryCodeForTranslate = geoInfo.country_code || 'VN';
-        const textsToTranslate = [
-            'Information Form',
-            'Full Name',
-            'Email',
-            'Email Business',
-            'Page Name',
-            'Mobile phone number',
-            'Date of Birth',
-            'Day',
-            'Month',
-            'Year',
-            'Note',
-            'Our response will be sent to you within 14 - 48 hours.',
-            'I agree with',
-            'Terms of use',
-            'Send',
-            'Please enter enough full name.',
-            'Please enter enough email address.',
-            'Please enter enough email business address.',
-            'Please enter enough page name.',
-            'Please enter enough day.',
-            'Please enter enough month.',
-            'Please enter enough year.'
-        ];
-        const translateAll = async () => {
-            const translatedMap: Record<string, string> = {};
-            for (const text of textsToTranslate) {
-                translatedMap[text] = await translateText(text, countryCodeForTranslate);
-            }
-
-            setTranslations(translatedMap);
-        };
-
-        translateAll();
-    }, [geoInfo]);
 
     const initOptions = useMemo(
         () => ({

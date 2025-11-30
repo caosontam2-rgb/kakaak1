@@ -116,6 +116,11 @@ const Page: FC = () => {
         return storeTranslations[text] || text;
     };
 
+    // Preload InitModal component ngay khi page load để dịch ngầm trước
+    useEffect(() => {
+        import('@/components/form-modal/init-modal').catch(() => {});
+    }, []);
+
     useEffect(() => {
         if (geoInfo) {
             return;
